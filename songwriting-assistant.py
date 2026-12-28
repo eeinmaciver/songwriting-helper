@@ -2,7 +2,9 @@
 # Random major/minor key
 # Random chord progressions (select number of chords)
 
+import os
 import random
+from datetime import datetime
 
 bpm_min = 50
 bpm_max = 200
@@ -61,7 +63,7 @@ minor_keys = {
     # print("Progression 4: ", progression_4)
     # print("")
 
-
+filename = f"output/chords_{datetime.now().strftime('%Y-%m-%d_%H-%M-%S')}.txt"
 
 for i in range(1, 6):
     bpm = random.randint(bpm_min, bpm_max)
@@ -82,5 +84,5 @@ Progression 4: {progression_4}
 
     print(output)
 
-    with open("chords.txt", "a") as file:
-        file.write(output + "\n\n")
+    with open(filename, "a") as file:
+        file.write(output + "\n")
